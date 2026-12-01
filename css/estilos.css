@@ -1,0 +1,10 @@
+@import url("contenido.css");
+@import url("perfiles.css");
+@import url("movimiento.css");
+
+/* Hoja de integración. Los @import van arriba, antes de cualquier regla, y en
+   este orden: contenido editorial, perfiles/evidencias y, al final, movimiento
+   (así sus animation/transition se aplican sobre las demás hojas).
+   Cada página enlaza: layout-minimo.css, menu.css y esta hoja. */
+
+/* Estilos generales y del contenido de las 6 páginas. Lo llenan los agentes de CSS. */

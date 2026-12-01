@@ -1,0 +1,358 @@
+/* contenido.css — Introducción, Temática y Reflexión (agente 3).
+   Usa los tokens del agente 2; los valores de respaldo solo se aplican si falta el token.
+   Sin animation, transition, JavaScript ni recursos externos. */
+
+/* Color de acento propio de cada página (variable privada, no es global) */
+.pagina--index      { --c-acento: var(--color-accent, #ffd400); }
+.pagina--tematica   { --c-acento: var(--color-accent-2, #ff4b2b); }
+.pagina--reflexion  { --c-acento: var(--color-accent, #ffd400); }
+
+
+/* ---------- Título principal: regla gruesa con una pestaña de acento ---------- */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido h1 {
+  position: relative;
+  max-width: 54rem;
+  margin: 0 0 var(--space-6, 4rem);
+  padding: 0 0 var(--space-3, 1rem);
+  border-bottom: var(--border-heavy, 4px solid #000);
+  font-family: var(--font-display, "Arial Black", Impact, sans-serif);
+  font-size: clamp(2.1rem, 1.1rem + 4.2vw, 4.75rem);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido h1::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(14rem, 55%);
+  height: 1rem;
+  background: var(--c-acento);
+  border: var(--border-heavy, 4px solid #000);
+  border-top: 0;
+}
+
+
+/* ---------- Imagen de apertura: contexto visual para las páginas temáticas ---------- */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .imagen-contexto {
+  width: 100%;
+  max-width: 54rem;
+  margin: 0 0 var(--space-6, 4rem) var(--space-1, .25rem);
+  border: var(--border-heavy, 4px solid #000);
+  background: var(--color-paper, #f3f1ea);
+  box-shadow: var(--shadow-hard, 6px 6px 0 #000);
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .imagen-contexto__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .imagen-contexto__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1, .25rem) var(--space-3, 1rem);
+  padding: var(--space-2, .5rem) var(--space-3, 1rem);
+  border-top: 2px solid var(--color-ink, #000);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .imagen-contexto__pie a {
+  color: inherit;
+  text-underline-offset: .15em;
+}
+
+
+/* ---------- Secciones: ritmo vertical y regla entre secciones ---------- */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .seccion {
+  container-type: inline-size; /* las listas se adaptan al ancho real, con o sin menú lateral */
+  width: 100%;
+  max-width: 54rem;
+  margin: 0;
+  padding: 0;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .seccion + .seccion {
+  margin-top: var(--space-6, 4rem);
+  padding-top: var(--space-5, 2.5rem);
+  border-top: var(--border-heavy, 4px solid #000);
+}
+
+
+/* ---------- Subtítulos h2 con marcador cuadrado ---------- */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .seccion h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3, 1rem);
+  max-width: 30ch;
+  margin: 0 0 var(--space-4, 1.5rem);
+  font-family: var(--font-display, "Arial Black", Impact, sans-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .seccion h2::before {
+  content: "";
+  flex: none;
+  width: .7em;
+  height: .7em;
+  margin-top: .12em;
+  background: var(--c-acento);
+  border: var(--border-heavy, 4px solid #000);
+  box-shadow: var(--space-1, .25rem) var(--space-1, .25rem) 0 var(--color-ink, #000);
+}
+
+
+/* ---------- Párrafos: medida de lectura cómoda ---------- */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .seccion p {
+  max-width: 62ch;
+  margin: 0 0 var(--space-3, 1rem);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(1rem, .96rem + .25vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .seccion p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ---------- Listas de definiciones (Introducción) ----------
+   Móvil: cada término sobre su definición, separados por una regla.
+   Ancho suficiente: dos columnas tipo glosario. */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-definiciones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--space-4, 1.5rem) 0 0;
+  padding: 0;
+  border-bottom: 2px solid var(--color-ink, #000);
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-definiciones dt {
+  margin: 0;
+  padding: var(--space-3, 1rem) 0 var(--space-1, .25rem);
+  border-top: 2px solid var(--color-ink, #000);
+  font-family: var(--font-display, "Arial Black", Impact, sans-serif);
+  font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-definiciones dd {
+  margin: 0;
+  padding: 0 0 var(--space-3, 1rem);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(1rem, .96rem + .25vw, 1.125rem);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+@container (min-width: 36rem) {
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-definiciones {
+    grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  }
+
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-definiciones dt {
+    padding: var(--space-3, 1rem) var(--space-3, 1rem) var(--space-3, 1rem) 0;
+  }
+
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-definiciones dd {
+    padding: var(--space-3, 1rem) 0;
+    border-top: 2px solid var(--color-ink, #000);
+  }
+}
+
+/* Elementos básicos: cada término lleva un cuadrado de acento */
+.pagina--index #elementos-basicos .lista-definiciones dt::before {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: .6em;
+  margin-right: .5em;
+  background: var(--c-acento);
+  border: 2px solid var(--color-ink, #000);
+}
+
+/* Importancia: términos con barra gruesa de acento a la izquierda */
+.pagina--index #importancia .lista-definiciones dt {
+  padding-left: var(--space-3, 1rem);
+  border-left: var(--space-2, .5rem) solid var(--c-acento);
+  font-size: clamp(1.15rem, 1.05rem + .5vw, 1.5rem);
+}
+
+.pagina--index #importancia .lista-definiciones dd {
+  padding-left: var(--space-3, 1rem);
+}
+
+
+/* ---------- Introducción: la definición como bloque de apertura ---------- */
+.pagina--index #que-es p {
+  max-width: 46ch;
+  margin-bottom: var(--space-3, 1rem);
+  padding: var(--space-4, 1.5rem);
+  background: var(--c-acento);
+  color: var(--color-ink, #000);
+  border: var(--border-heavy, 4px solid #000);
+  box-shadow: var(--shadow-hard, 6px 6px 0 #000);
+  font-size: clamp(1.1rem, 1rem + .8vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
+/* ---------- Temática ---------- */
+/* Definición: entrada destacada, sin caja */
+.pagina--tematica #comunicacion-asertiva p {
+  max-width: 50ch;
+  font-size: clamp(1.1rem, 1rem + .8vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Comparación de estilos: pasivo (trazo discontinuo), agresivo (trazo macizo),
+   asertivo (resaltado) y cierre como frase aparte */
+.pagina--tematica #estilos p:nth-of-type(-n + 3) {
+  margin-bottom: var(--space-4, 1.5rem);
+  padding-left: var(--space-3, 1rem);
+  border-left: var(--space-2, .5rem) solid var(--color-ink, #000);
+}
+
+.pagina--tematica #estilos p:nth-of-type(1) {
+  border-left-style: dashed;
+}
+
+.pagina--tematica #estilos p:nth-of-type(3) {
+  padding: var(--space-3, 1rem) var(--space-3, 1rem) var(--space-3, 1rem) var(--space-4, 1.5rem);
+  background: var(--c-acento);
+  color: var(--color-ink, #000);
+  box-shadow: var(--shadow-hard, 6px 6px 0 #000);
+  font-weight: 600;
+}
+
+.pagina--tematica #estilos p:nth-of-type(4) {
+  max-width: 28ch;
+  margin-top: var(--space-5, 2.5rem);
+  padding-top: var(--space-3, 1rem);
+  border-top: var(--border-heavy, 4px solid #000);
+  font-family: var(--font-display, "Arial Black", Impact, sans-serif);
+  font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  hyphens: manual;
+}
+
+
+/* ---------- Lista simple: lista de verificación (características) ---------- */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--space-4, 1.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid var(--color-ink, #000);
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li {
+  position: relative;
+  margin: 0;
+  padding: var(--space-3, 1rem) var(--space-3, 1rem) var(--space-3, 1rem) 3.25rem;
+  border-top: 2px solid var(--color-ink, #000);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(1.05rem, 1rem + .35vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+/* Casilla marcada hecha con CSS */
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-3, 1rem) + .05em);
+  left: .25rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--c-acento);
+  border: 3px solid var(--color-ink, #000);
+  box-shadow: 3px 3px 0 var(--color-ink, #000);
+}
+
+:is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-3, 1rem) + .22em);
+  left: calc(.25rem + .6rem);
+  width: .5rem;
+  height: .9rem;
+  border: solid var(--color-ink, #000);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+@container (min-width: 44rem) {
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li:nth-child(odd) {
+    border-right: 2px solid var(--color-ink, #000);
+  }
+
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li:nth-child(even) {
+    padding-left: 4rem;
+  }
+
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li:nth-child(even)::before {
+    left: 1rem;
+  }
+
+  :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido .lista-simple li:nth-child(even)::after {
+    left: calc(1rem + .6rem);
+  }
+}
+
+
+/* ---------- Reflexión: ensayo con apertura y cierre marcados ---------- */
+.pagina--reflexion #reflexion-del-reto p {
+  max-width: 64ch;
+  margin-bottom: var(--space-4, 1.5rem);
+}
+
+.pagina--reflexion #reflexion-del-reto p:first-of-type {
+  max-width: 52ch;
+  font-size: clamp(1.15rem, 1.05rem + .7vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pagina--reflexion #reflexion-del-reto p:last-of-type {
+  max-width: 40ch;
+  margin: var(--space-5, 2.5rem) var(--space-2, .5rem) 0 0;
+  padding: var(--space-4, 1.5rem);
+  background: var(--color-ink, #000);
+  color: var(--color-paper, #fff);
+  box-shadow: var(--space-2, .5rem) var(--space-2, .5rem) 0 var(--c-acento);
+  font-family: var(--font-display, "Arial Black", Impact, sans-serif);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  hyphens: manual;
+}

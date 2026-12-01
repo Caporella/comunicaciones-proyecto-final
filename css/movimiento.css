@@ -1,0 +1,149 @@
+/* ==========================================================================
+   movimiento.css · Agente 5 · Movimiento accesible
+   ==========================================================================
+   Se carga desde estilos.css (@import), después de contenido.css y
+   perfiles.css, así que gana los empates de especificidad frente a ellas.
+
+   Alcance: solo propiedades de movimiento (animation-*, transition-*,
+   transform, translate, scale) y sus @keyframes. Colores, fondos, tipografía,
+   tamaños, layout, bordes y sombras los definen las hojas de los otros agentes.
+
+   Garantías:
+   · Nada se oculta fuera de un @keyframes: sin animación la página se ve
+     completa y una animación interrumpida termina en el estilo normal.
+   · Las entradas usan solo opacity y transform: no hay saltos de layout.
+   · Sin rebotes, parpadeos ni animaciones infinitas.
+   · Todo el movimiento va bajo prefers-reduced-motion: no-preference, y el
+     bloque "reduce" del final apaga además el que venga de otras hojas.
+   ========================================================================== */
+
+
+/* ---- Ritmo común (ajustar aquí para cambiar todo el sitio) -------------- */
+
+:root {
+  --mov-dur-entrada: 480ms;      /* entrada de la página */
+  --mov-dur-estado: 180ms;       /* hover, foco y pulsación */
+  --mov-paso: 60ms;              /* escalonado entre bloques de la entrada */
+  --mov-desplazamiento: 0.5rem;  /* recorrido de la entrada */
+  --mov-curva-entrada: cubic-bezier(0.22, 0.61, 0.36, 1); /* frena al final, sin rebote */
+  --mov-curva-estado: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ---- Fotogramas ----------------------------------------------------------
+   Ninguno define "to": cada animación termina en el estilo normal del
+   elemento, sea cual sea el que le den las otras hojas. */
+
+@keyframes mov-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mov-desplazamiento));
+  }
+}
+
+@keyframes mov-foco {
+  from { outline-offset: 0.4rem; }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1 · Entrada de la página
+     Una sola secuencia al cargar: el título y las secciones de lectura suben
+     unos pocos píxeles mientras aparecen, escalonados cada --mov-paso (la
+     última empieza a los 180 ms). Menú, encabezado y pie no se animan: así,
+     al cambiar de página solo se nota que cambia el contenido.
+     `backwards` aplica el primer fotograma durante el retardo y devuelve el
+     estilo normal al terminar. .evidencias (galerías largas, bajo el
+     pliegue) queda fuera. */
+  .contenido > h1,
+  .contenido > .seccion:not(.evidencias),
+  .perfil__encabezado,
+  .perfil > .seccion {
+    animation-name: mov-entrada;
+    animation-duration: var(--mov-dur-entrada);
+    animation-timing-function: var(--mov-curva-entrada);
+    animation-delay: calc(var(--mov-paso) * var(--mov-orden, 0));
+    animation-fill-mode: backwards;
+  }
+
+  .contenido > :nth-child(2),
+  .perfil > :nth-child(2) { --mov-orden: 1; }
+
+  .contenido > :nth-child(3),
+  .perfil > :nth-child(3) { --mov-orden: 2; }
+
+  .contenido > :nth-child(n + 4),
+  .perfil > :nth-child(n + 4) { --mov-orden: 3; }
+
+
+  /* 2 · Estados interactivos
+     Solo suavizan los cambios que ya definen las otras hojas (color, fondo,
+     borde, sombra…) con el mismo tiempo y la misma curva en todo el sitio.
+     Para mover se usan translate y scale: se suman al transform que otra hoja
+     pudiera fijar en el elemento en lugar de pisarlo. */
+  a,
+  .menu__enlace {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, box-shadow, opacity, transform, translate, scale;
+    transition-duration: var(--mov-dur-estado);
+    transition-timing-function: var(--mov-curva-estado);
+  }
+
+  /* Al pulsar, el enlace del menú se hunde una fracción. Es un movimiento
+     hacia dentro, a propósito: .menu tiene scroll propio y un desplazamiento
+     lateral hacia fuera podría hacerle aparecer una barra. */
+  .menu__enlace:active { scale: 0.985; }
+
+  /* Figuras de las evidencias: se elevan apenas con el puntero. Las que aún
+     son un marcador (.pendiente) no responden porque no hay nada que ver. */
+  .evidencia__figura:not(.pendiente),
+  .ejemplo-pelicula:not(.pendiente) {
+    transition-property: translate, transform, box-shadow, border-color, opacity;
+    transition-duration: var(--mov-dur-estado);
+    transition-timing-function: var(--mov-curva-estado);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .evidencia__figura:not(.pendiente):hover,
+    .ejemplo-pelicula:not(.pendiente):hover { translate: 0 -0.2rem; }
+  }
+
+
+  /* 3 · Foco visible
+     El aro aparece al instante, un poco separado, y se asienta en su
+     posición normal: marca dónde está el foco sin retrasarlo ni cambiar su
+     aspecto final. */
+  :where(a, button, summary, input, select, textarea):focus-visible {
+    animation-name: mov-foco;
+    animation-duration: var(--mov-dur-estado);
+    animation-timing-function: var(--mov-curva-entrada);
+  }
+}
+
+
+/* ---- Movimiento reducido ---------------------------------------------------
+   Quita animaciones, transiciones y scroll suave, también los de otras hojas.
+   Sin animación, el contenido ya está en su estado final. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---- Impresión: nunca imprimir a medias una entrada ----------------------- */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

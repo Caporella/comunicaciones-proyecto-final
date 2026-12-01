@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Fundamentos visuales y layout (agente 2)
+   Brutalismo editorial: papel frío, tinta casi negra, azul cobalto y amarillo
+   señal, bordes gruesos, sombra dura y titulares pesados.
+   Propiedad: reset/base, tokens, tipografía global, .layout, .columna-principal,
+   .encabezado-sitio, .contenido, encabezados genéricos, .pie-sitio y .seccion
+   (solo estructura). No toca .menu (agente 1) ni contenido/evidencias/movimiento.
+   Sin fuentes externas, sin JavaScript, sin animaciones ni transiciones.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Contrato */
+  --color-ink: #15161b;
+  --color-paper: #edeee8;
+  --color-accent: #2330e8;     /* azul cobalto: 6.8:1 sobre papel */
+  --color-accent-2: #ffd60a;   /* amarillo señal: usar como fondo con tinta (12.8:1) */
+
+  --font-display: "Arial Black", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
+  --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "DejaVu Serif", "Times New Roman", serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --border-heavy: 3px solid var(--color-ink);
+  --shadow-hard: 6px 6px 0 var(--color-ink);
+
+  /* Extras opcionales (reutilizables) */
+  --color-paper-2: #dcded4;    /* papel más oscuro para paneles; tinta 13.3:1 */
+  --color-ink-soft: #464852;   /* texto secundario; 7.8:1 sobre papel */
+  --border-thin: 1px solid var(--color-ink);
+  --ancho-menu: 17rem;
+  --ancho-contenido: 62rem;
+  --medida-texto: 68ch;
+  --pad-columna: clamp(var(--space-3), 4vw, var(--space-6));
+}
+
+/* ---------- Reset y base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote {
+  margin-block-start: 0;
+}
+
+figure {
+  margin-inline: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--color-accent-2);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout: menú + columna principal ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--ancho-menu) minmax(0, 1fr);
+  min-height: 100vh;
+  max-width: 96rem;
+  margin-inline: auto;
+}
+
+/* El menú es el primer hijo y ocupa la primera columna por flujo natural. */
+.columna-principal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-inline-start: var(--border-heavy);
+  background: var(--color-paper);
+}
+
+@media (min-width: 96rem) {
+  .layout {
+    border-inline: var(--border-heavy);
+  }
+}
+
+/* Móvil y tablet estrecha: menú arriba, contenido debajo */
+@media (max-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .columna-principal {
+    border-inline-start: 0;
+    border-block-start: var(--border-heavy);
+  }
+}
+
+/* ---------- Encabezado del sitio ---------- */
+.encabezado-sitio {
+  padding: var(--space-4) var(--pad-columna) var(--space-4);
+  border-block-end: var(--border-heavy);
+  background: var(--color-paper);
+}
+
+.encabezado-sitio__nombre {
+  display: inline-block;
+  max-width: calc(100% - 6px);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-accent-2);
+  border: var(--border-heavy);
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1rem, 0.85rem + 0.8vw, 1.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--ancho-contenido);
+  padding: var(--space-5) var(--pad-columna) var(--space-6);
+}
+
+/* ---------- Tipografía de encabezados ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+
+}
+
+h1 {
+  margin-block-end: var(--space-2);
+  font-size: clamp(1.75rem, 1.1rem + 3.4vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  margin-block-end: var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 0.6rem solid var(--color-accent);
+  font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2rem);
+}
+
+h3 {
+  margin-block-end: var(--space-2);
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+}
+
+h4 {
+  margin-block-end: var(--space-2);
+  font-size: 1.05rem;
+}
+
+h5, h6 {
+  margin-block-end: var(--space-2);
+  font-size: 1rem;
+}
+
+p {
+  max-width: var(--medida-texto);
+  margin-block-end: var(--space-3);
+}
+
+ul, ol {
+  padding-inline-start: 1.25em;
+}
+
+/* ---------- Sección: solo estructura neutral ---------- */
+/* La regla gruesa separa secciones de primer nivel; las anidadas
+   (p. ej. .ejemplos-pelicula dentro de #evidencias) llevan filete fino. */
+.seccion {
+  min-width: 0;
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-heavy);
+}
+
+:where(.seccion) .seccion {
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-thin);
+}
+
+/* ---------- Pie del sitio ---------- */
+.pie-sitio {
+  padding: var(--space-4) var(--pad-columna);
+  border-block-start: 0.5rem solid var(--color-accent);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.pie-sitio p {
+  max-width: none;
+  margin: 0;
+}

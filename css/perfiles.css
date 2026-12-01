@@ -1,0 +1,426 @@
+/* ==========================================================================
+   perfiles.css · Agente 4 · Perfiles y evidencias
+   Archivo visual brutalista: retrato con presencia, fichas de evidencia con
+   barra de título, galerías que priorizan la legibilidad del documento.
+
+   Alcance: .perfil, .evidencias, .evidencia, .ejemplos-pelicula,
+   .ejemplo-pelicula y sus descendientes. Sin reglas de movimiento (las controla el agente 5).
+
+   Tokens del agente 2: se leen con respaldo, y se copian a variables locales
+   (--pf-*) que viven solo dentro de .perfil y .evidencias. No hay variables
+   globales ni reglas para body, .contenido, img o .seccion.
+   ========================================================================== */
+
+.perfil,
+.evidencias {
+  --pf-ink: var(--color-ink, #111);
+  --pf-paper: var(--color-paper, #f3f1ea);
+  --pf-accent: var(--color-accent, #ff4d1a);
+  --pf-accent-2: var(--color-accent-2, #2f4bff);
+  --pf-display: var(--font-display, "Arial Black", Impact, "Helvetica Neue", sans-serif);
+  --pf-body: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --pf-s1: var(--space-1, 0.25rem);
+  --pf-s2: var(--space-2, 0.5rem);
+  --pf-s3: var(--space-3, 1rem);
+  --pf-s4: var(--space-4, 1.5rem);
+  --pf-s5: var(--space-5, 2.5rem);
+  --pf-s6: var(--space-6, 4rem);
+  --pf-border: var(--border-heavy, 4px solid var(--pf-ink));
+  --pf-shadow: var(--shadow-hard, 8px 8px 0 var(--pf-ink));
+  --pf-hair: 2px solid var(--pf-ink);
+
+  color: var(--pf-ink);
+  font-family: var(--pf-body);
+}
+
+/* ==========================================================================
+   PERFIL
+   ========================================================================== */
+
+.perfil {
+  container: perfil / inline-size;
+  margin: 0 0 var(--pf-s6);
+}
+
+/* ---- Encabezado: retrato + nombre ------------------------------------- */
+
+.perfil__encabezado {
+  display: grid;
+  gap: var(--pf-s4);
+  align-items: end;
+  margin: 0 0 var(--pf-s5);
+}
+
+.perfil__figura {
+  /* El margen derecho/inferior deja sitio a la sombra dura. */
+  margin: 0 var(--pf-s3) var(--pf-s3) 0;
+  width: 100%;
+  max-width: 20rem;
+  border: var(--pf-border);
+  box-shadow: var(--pf-shadow);
+  background: var(--pf-ink);
+  line-height: 0;
+}
+
+.perfil__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;       /* las tres fotos son 3:4: no hay recorte real */
+  object-fit: cover;          /* si llega otra proporción, recorta; nunca deforma */
+  object-position: 50% 25%;   /* conserva el rostro */
+}
+
+.perfil__nombre {
+  margin: 0;
+  font-family: var(--pf-display);
+  font-weight: 900;
+  font-size: 2.75rem;                         /* respaldo */
+  font-size: clamp(2.5rem, 13cqi, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  /* copia desplazada, como una impresión mal registrada */
+  text-shadow: 0.05em 0.05em 0 var(--pf-accent);
+  padding-bottom: var(--pf-s3);
+  border-bottom: var(--pf-border);
+}
+
+@container perfil (min-width: 44rem) {
+  .perfil__encabezado {
+    grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr);
+    gap: var(--pf-s5);
+  }
+
+  .perfil__figura {
+    max-width: none;
+  }
+}
+
+/* ---- Secciones de descripción y reflexión ----------------------------- */
+
+.contenido .perfil .seccion {
+  margin: 0 0 var(--pf-s5);
+  padding: var(--pf-s3) 0 0;
+  border-top: var(--pf-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pf-s3);
+  align-items: start;
+}
+
+.perfil .seccion > h2 {
+  margin: 0;
+  font-family: var(--pf-display);
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.perfil .seccion > :not(h2) {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+@container perfil (min-width: 56rem) {
+  .contenido .perfil .seccion {
+    grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+    column-gap: var(--pf-s5);
+  }
+
+  .perfil .seccion > h2 {
+    grid-column: 1;
+    font-size: 1.875rem;
+  }
+
+  .perfil .seccion > :not(h2) {
+    grid-column: 2;
+  }
+}
+
+/* ==========================================================================
+   EVIDENCIAS
+   ========================================================================== */
+
+.contenido .evidencias.seccion {
+  margin: var(--pf-s6) 0 0;
+  padding: 0;
+}
+
+.evidencias > h2 {
+  margin: 0 0 var(--pf-s5);
+  padding-top: var(--pf-s3);
+  border-top: var(--pf-border);
+  font-family: var(--pf-display);
+  font-weight: 900;
+  font-size: 2.5rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* ---- Ficha de evidencia ------------------------------------------------ */
+
+.evidencias .evidencia {
+  container: ficha / inline-size;
+  /* margen derecho/inferior: sitio para la sombra dura */
+  margin: 0 var(--pf-s3) var(--pf-s6) 0;
+  border: var(--pf-border);
+  box-shadow: var(--pf-shadow);
+  background: var(--pf-paper);
+  color: var(--pf-ink);
+}
+
+.evidencia__titulo {
+  margin: 0;
+  padding: var(--pf-s3) var(--pf-s4);
+  background: var(--pf-ink);
+  color: var(--pf-paper);
+  font-family: var(--pf-display);
+  font-weight: 900;
+  font-size: 1.375rem;
+  font-size: clamp(1.25rem, 3.4cqi + 0.5rem, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Tema asignado: franja con barra de color a la izquierda. */
+.evidencia__tema {
+  margin: 0;
+  padding: var(--pf-s2) var(--pf-s4) var(--pf-s2) calc(var(--pf-s4) + 0.75rem);
+  border-bottom: var(--pf-border);
+  background: var(--pf-paper);
+  box-shadow: inset 0.75rem 0 0 var(--pf-accent);
+  color: var(--pf-ink);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+/* ---- Galería ------------------------------------------------------------ */
+/* Columnas progresivas: el mínimo por columna garantiza legibilidad; cuando
+   no cabe, la rejilla baja sola de 3 a 2 a 1 columna. */
+
+.evidencia__galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--pf-s4);
+  align-items: start;        /* cada figura conserva su altura natural */
+  padding: var(--pf-s4);
+}
+
+/* Diapositivas: mucho texto en poco alto. Piden columnas más anchas. */
+.evidencia__galeria:has(img[src*="funciones_del_lenguaje"]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 36rem), 1fr));
+}
+
+@container ficha (max-width: 30rem) {
+  .evidencia__galeria {
+    padding: var(--pf-s3);
+    gap: var(--pf-s3);
+  }
+}
+
+.evidencia__figura {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: var(--pf-hair);
+  background: #fff;           /* los documentos y capturas traen fondo blanco */
+}
+
+/* Una figura sola no se estira hasta pixelarse. */
+.evidencia__figura:only-child {
+  max-width: 34rem;
+}
+
+.evidencia__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;        /* nunca recorta documentos ni capturas */
+  background: #fff;
+  /* Espacio reservado mientras carga (las <img> no traen width/height).
+     "auto" cede ante la proporción real en cuanto la imagen llega. */
+  aspect-ratio: auto 387 / 500;   /* página vertical típica de los documentos (≈ 0,774) */
+}
+
+.evidencia__imagen[src*="funciones_del_lenguaje"] {
+  aspect-ratio: auto 16 / 9;
+}
+
+.evidencia__imagen[src*="ejemplo_pelicula"] {
+  aspect-ratio: auto 3 / 2;
+}
+
+/* Proporciones exactas de las imágenes que se apartan de las anteriores
+   (medidas de los archivos actuales). Si un archivo cambia, "auto" hace que
+   mande la proporción real al cargar; solo se reserva mal el espacio previo. */
+.evidencia__imagen[src$="haiber/evidencia1_cuento_la_sapa_caramelo.jpg"] {
+  aspect-ratio: auto 706 / 938;
+}
+
+.evidencia__imagen[src$="sebastian/evidencia1_cuento_la_sapa_caramelo.png"] {
+  aspect-ratio: auto 600 / 1007;
+}
+
+.evidencia__imagen[src$="sebastian/evidencia2_tipos_de_comunicacion_01.png"] {
+  aspect-ratio: auto 955 / 947;
+}
+
+.evidencia__imagen[src$="sebastian/evidencia2_tipos_de_comunicacion_02.png"] {
+  aspect-ratio: auto 843 / 1106;
+}
+
+.evidencia__imagen[src$="sebastian/evidencia2_tipos_de_comunicacion_03.png"] {
+  aspect-ratio: auto 885 / 613;
+}
+
+.evidencia__imagen[src$="sebastian/evidencia4_ejemplo_pelicula_01.png"] {
+  aspect-ratio: auto 835 / 327;
+}
+
+.evidencia__pie {
+  margin: 0;
+  padding: var(--pf-s2) var(--pf-s3);
+  border-top: var(--pf-hair);
+  background: var(--pf-paper);
+  color: var(--pf-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* ---- Ejemplos de película ---------------------------------------------- */
+/* Flex en lugar de rejilla: una figura sola (Sebastián) ocupa todo el ancho
+   disponible; dos figuras (Haiber, Diego) van lado a lado si caben. */
+
+.contenido .evidencia .ejemplos-pelicula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--pf-s3) var(--pf-s4);
+  margin: 0;
+  padding: var(--pf-s4);
+  border-top: var(--pf-border);
+  background: var(--pf-paper);
+}
+
+.evidencia > .ejemplos-pelicula:first-child {
+  border-top: 0;
+}
+
+.ejemplos-pelicula > h4 {
+  flex: 1 1 100%;
+  margin: 0;
+  padding-bottom: var(--pf-s2);
+  border-bottom: var(--pf-hair);
+  font-family: var(--pf-display);
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.ejemplos-pelicula > p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.ejemplo-pelicula {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 24rem;
+  min-width: 0;
+  max-width: 52rem;           /* no estira más allá del tamaño natural típico */
+  margin: 0;
+  border: var(--pf-hair);
+  background: #fff;
+}
+
+@container ficha (max-width: 30rem) {
+  .contenido .evidencia .ejemplos-pelicula {
+    padding: var(--pf-s3);
+  }
+}
+
+/* ==========================================================================
+   PENDIENTE
+   Rayado diagonal + borde discontinuo: se lee como "espacio reservado",
+   no como evidencia. El texto original sigue visible.
+   ========================================================================== */
+
+.perfil .pendiente,
+.evidencias .pendiente {
+  border: 2px dashed var(--pf-ink);
+  background-color: var(--pf-paper);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.07) 0 0.5rem,
+    transparent 0.5rem 1rem
+  );
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pf-ink) 9%, transparent) 0 0.5rem,
+    transparent 0.5rem 1rem
+  );
+  color: var(--pf-ink);
+  font-weight: 700;
+}
+
+/* Texto suelto pendiente (descripción, reflexión, tema, nombre de película) */
+.perfil p.pendiente,
+.evidencias p.pendiente {
+  padding: var(--pf-s3) var(--pf-s4);
+  box-shadow: inset 0.5rem 0 0 var(--pf-accent);
+  padding-left: calc(var(--pf-s4) + 0.5rem);
+}
+
+/* Figuras pendientes: un marco vacío con las proporciones de lo que falta */
+.evidencia__figura.pendiente,
+.ejemplo-pelicula.pendiente {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;       /* sin min-height: forzaría ancho mínimo vía la proporción */
+  padding: var(--pf-s3);
+  background-color: var(--pf-paper);
+}
+
+#evidencia-3 .evidencia__figura.pendiente {
+  aspect-ratio: 16 / 9;
+}
+
+.ejemplo-pelicula.pendiente {
+  aspect-ratio: 3 / 2;
+}
+
+/* El aviso va en una etiqueta sólida para que se lea sobre el rayado */
+.evidencia__figura.pendiente > p,
+.ejemplo-pelicula.pendiente > p {
+  margin: 0;
+  max-width: 100%;
+  padding: var(--pf-s2) var(--pf-s3);
+  border: var(--pf-hair);
+  background: var(--pf-paper);
+  box-shadow: 0.25rem 0.25rem 0 var(--pf-ink);
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
