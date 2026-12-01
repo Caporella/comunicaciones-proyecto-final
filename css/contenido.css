@@ -7,6 +7,24 @@
 .pagina--tematica   { --c-acento: var(--color-accent-2, #ff4b2b); }
 .pagina--reflexion  { --c-acento: var(--color-accent, #ffd400); }
 
+.pagina--index .encabezado-sitio__creditos {
+  display: grid;
+  gap: var(--space-1, .25rem);
+  margin-top: var(--space-4, 1.5rem);
+  font-family: var(--font-body, Georgia, serif);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.pagina--index .encabezado-sitio__creditos p {
+  max-width: 70ch;
+  margin: 0;
+}
+
+.pagina--index .encabezado-sitio__creditos strong {
+  font-family: var(--font-display, "Arial Black", sans-serif);
+}
+
 
 /* ---------- Título principal: regla gruesa con una pestaña de acento ---------- */
 :is(.pagina--index, .pagina--tematica, .pagina--reflexion) .contenido h1 {
